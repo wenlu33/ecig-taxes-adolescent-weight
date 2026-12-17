@@ -114,6 +114,6 @@ for ax, (k, ylab, title), letter in zip(axes.flat, panels, "abcd"):
     ax.text(-0.18, 1.02, letter, transform=ax.transAxes, fontweight="bold", fontsize=10, va="bottom")
 fig.supxlabel("Survey waves relative to first tax (1 wave = 2 years)", fontsize=9)
 fig.tight_layout(h_pad=1.2, w_pad=1.5)
-fig.savefig(FIG / "fig2_event_study.pdf", bbox_inches="tight")
+fig.savefig(FIG / "fig2_event_study.pdf", bbox_inches="tight", metadata={"CreationDate": None})
 plt.close(fig)
 print(es[es.event_time.isin(["pre", "post"])].round(4).to_string(index=False))
