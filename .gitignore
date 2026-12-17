@@ -1,0 +1,13 @@
+data/raw/*
+!data/raw/bls_state_unemployment_janjun_2015_2023.csv
+!data/raw/draft/
+data/raw/draft/*
+!data/raw/draft/e_cig_tax.dta
+data/work/
+*.log
+*.aux
+*.bbl
+*.blg
+*.out
+.DS_Store
+__pycache__/

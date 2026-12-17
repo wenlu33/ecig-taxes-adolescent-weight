@@ -1,0 +1,95 @@
+\clearpage
+\appendix
+\renewcommand{\thetable}{A\arabic{table}}
+\setcounter{table}{0}
+
+\section{Model Derivations}\label{app:model}
+
+Substituting the weight equation into equation~\eqref{eq:utility}, the first-order conditions are $u'(f) - \theta v - \lambda\alpha - p_f = 0$ and $g'(v) - \theta f + \lambda\beta - p = 0$. The Hessian with respect to $(f,v)$ is $H = \begin{pmatrix} u'' & -\theta \\ -\theta & g'' \end{pmatrix}$, negative definite when $u''<0$ and $D = u''g''-\theta^2>0$, with inverse $H^{-1} = D^{-1}\begin{pmatrix} g'' & \theta \\ \theta & u'' \end{pmatrix}$.
+
+\textit{Tax.} Differentiating the first-order conditions with respect to $\tau$, with $dp = \rho\,d\tau$, gives $H\,(df,dv)' = (0,\rho)'\,d\tau$, so $df/d\tau = \rho\theta/D>0$ and $dv/d\tau = \rho u''/D<0$. Then $dw/d\tau = \alpha\,df/d\tau - \beta\,dv/d\tau = \rho(\alpha\theta-\beta u'')/D > 0$, and the ratio is $(\alpha\theta - \beta u'')/u'' = -\beta - \alpha\theta/|u''|$.
+
+\textit{Weight concern.} Differentiating with respect to $\lambda$ gives $H\,(df,dv)' = (\alpha,-\beta)'\,d\lambda$, so $dv/d\lambda = (\alpha\theta-\beta u'')/D > 0$, $df/d\lambda = (\alpha g''-\beta\theta)/D<0$, and $dw/d\lambda = (\alpha^2 g'' - 2\alpha\beta\theta + \beta^2 u'')/D < 0$.
+
+\textit{OLS.} Linearizing around the mean of $\lambda$, $v_i \approx \bar v + v_\lambda(\lambda_i-\bar\lambda)$ and $w_i \approx \bar w_i + w_\lambda(\lambda_i-\bar\lambda)$, with $v_\lambda = dv/d\lambda$ and $w_\lambda = dw/d\lambda$ holding $\bar w$ fixed. Then $\mathrm{cov}(w,v) = \mathrm{cov}(\bar w, v) + w_\lambda v_\lambda \mathrm{var}(\lambda)$ and $\mathrm{var}(v) = v_\lambda^2\mathrm{var}(\lambda)$, which gives equation~\eqref{eq:ols}. Because $\mathrm{cov}(\bar w, v) = v_\lambda\,\mathrm{cov}(\bar w,\lambda)$ and $v_\lambda>0$, the first term is positive when $\mathrm{cov}(\bar w,\lambda)>0$.
+
+\section{Measuring the Tax When the Survey Is Fielded}\label{app:timing}
+
+A common way to merge tax data with the YRBSS is to assign each survey year a single annual tax value. Because the survey is fielded in the spring, an annual value assigns taxes that start later in the year to students who were surveyed before them. In 2015 to 2019 this matters for three states that began taxing e-cigarettes on July 1, 2019: Illinois, New Mexico, and Vermont. Vermont's tax is 92 percent of the wholesale price.
+
+Table~\ref{tab:timing} uses the 2015--2019 waves and an annual tax series to show how much this matters. Column~(1) instruments ever use with the annual tax and an indicator for indoor vaping bans, with linear controls, and reproduces an estimate of $-1.914$ BMI units with a first-stage $F$ of 15.6. The first-stage coefficient on the tax is positive: a higher tax goes with more vaping. Column~(2) uses the tax alone with the fixed effects of the main specification. Column~(3) drops Vermont, and the first-stage coefficient turns negative. Column~(4) instead sets the 2019 tax of the three states to zero, matching the survey's timing, and gives the same negative first stage, a first-stage $F$ of 5.2, and a 2SLS estimate of $+3.9$ whose AR set includes zero. The negative 2SLS estimate in column~(1) comes from assigning Vermont's July 2019 tax to its spring 2019 respondents, whose vaping had risen sharply between 2017 and 2019. The main analysis therefore measures every tax as the average of the survey's first two quarters.
+
+\begin{table}[H]
+\centering
+\begin{threeparttable}
+\caption{Tax Timing and the IV Estimates, 2015--2019}\label{tab:timing}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\input{tables/tabA1_timing.tex}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes:} YRBS state surveys from CDC's 2019 combined release, 2015--2019, 400,742 students in 43 states. The treatment is ever use of e-cigarettes. ``Draft'' timing assigns each state its annual tax value from an earlier tax file; ``Spring'' sets the 2019 tax of Illinois, New Mexico, and Vermont to zero because their taxes began on July 1, 2019. Columns (1) and (5) use the tax and an indoor vaping ban indicator as instruments with linear controls for age, sex, grade, race, and the unemployment rate; the other columns use the tax alone with fixed effects for age, sex, grade, race and ethnicity, state, and year and control for the unemployment rate and the indoor ban. Standard errors clustered by state in parentheses. Wild bootstrap $p$-values use Webb weights and 9,999 replications.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\section{Event-Study Estimates}\label{app:es}
+
+Table~\ref{tab:es} reports the event-study estimates plotted in Figure~\ref{fig:es}, with the BMI estimates that the figure omits. Each estimate averages group-time effects across adoption cohorts at a given number of waves since adoption, weighting cohorts by their number of states. The comparison states for each cohort and wave are states that had not adopted a tax by that wave or by the wave before the cohort's adoption, whichever is later, excluding the cohort itself. Event times earlier than six waves before adoption are identified only from the 2021 and 2023 cohorts and are not shown. The e-cigarette questions begin in 2015, so the vaping estimates start three waves before adoption.
+
+\begin{table}[H]
+\centering
+\begin{threeparttable}
+\caption{Event-Study Estimates by Wave Since Adoption}\label{tab:es}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\input{tables/tabA3_event_study.tex}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes:} State surveys from CDC's 2025 combined release, 1999--2023, 29 states (17 adopting, 12 never taxing). Outcomes are adjusted for age, sex, grade, and race and ethnicity and averaged by state and wave. Standard errors from 999 bootstrap draws of states in parentheses. One wave is two years.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\section{Heterogeneity by Sex}\label{app:sex}
+
+\begin{table}[H]
+\centering
+\begin{threeparttable}
+\caption{Nicotine Use, Taxes, and Body Weight by Sex}\label{tab:sex}
+\footnotesize
+\input{tables/tabA_sex.tex}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes:} Panels A and B repeat Panel C of Table~\ref{tab:ols} separately for girls and boys; the reference group is students who used neither product in the past 30 days. Panel C repeats the reduced-form regressions of Tables~\ref{tab:vaping} and~\ref{tab:weight} by sex; smoking outcomes use students with a valid smoking response (272,657 girls and 263,749 boys). Controls and fixed effects as in Table~\ref{tab:ols}. Standard errors clustered by state in parentheses. Wild bootstrap $p$-values use Webb weights and 9,999 replications.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\section{Variable Definitions}\label{app:vars}
+
+\begin{table}[H]
+\centering
+\begin{threeparttable}
+\caption{YRBS Variables}\label{tab:vars}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.0cm} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{7.6cm}}
+\toprule
+Variable & Item (2021 / 2025 release) & Definition \\
+\midrule
+BMI & \texttt{bmi} & Computed by CDC from self-reported height and weight \\
+BMI $z$-score & \texttt{bmipct} & $\Phi^{-1}$ of the CDC BMI-for-age percentile \\
+Obese & \texttt{qnobese} & BMI at or above the 95th percentile for age and sex \\
+Overweight or obese & \texttt{qnobese}, \texttt{qnowt} & BMI at or above the 85th percentile for age and sex \\
+Ever used e-cigarettes & \texttt{q34} / \texttt{q35} & Ever used an electronic vapor product \\
+Used in past 30 days & \texttt{q35} / \texttt{q36} & Used an electronic vapor product on 1 or more of the past 30 days \\
+Days used in past 30 days & \texttt{q35} / \texttt{q36} & Category midpoints: 0, 1.5, 4, 7.5, 14.5, 24.5, 30 \\
+Smoked cigarettes, past 30 days & \texttt{q32} / \texttt{q33} & Smoked cigarettes on 1 or more of the past 30 days \\
+Days smoked in past 30 days & \texttt{q32} / \texttt{q33} & Category midpoints, as for e-cigarettes \\
+Use by product & & E-cigarettes only, cigarettes only, both, or neither in the past 30 days \\
+Trying to lose weight & \texttt{q67} / \texttt{q65} & Trying to lose weight \\
+Describes self as overweight & \texttt{q66} / \texttt{q64} & Describes own weight as slightly or very overweight \\
+Demographics & \texttt{age}, \texttt{sex}, \texttt{grade}, \texttt{race4} & Age in years (12 or younger to 18 or older), sex, grade 9--12, race and ethnicity in four groups \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes:} Item names in the YRBS Combined Datasets \citep{cdc2024sadc}. Each release numbers questions to match its own questionnaire, so the same question can carry a different number in different releases.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

@@ -1,0 +1,257 @@
+\documentclass[12pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{setspace}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{threeparttable}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[authoryear,round]{natbib}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={E-Cigarette Taxes, Youth Nicotine Use, and Adolescent Body Weight}, pdfauthor={Wen Lu}}
+\usepackage{titlesec}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{float}
+
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\setlength{\parindent}{2em}
+\setlength{\emergencystretch}{2em}
+\newtheorem{proposition}{Proposition}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.75}
+
+\begin{document}
+
+\begin{titlepage}
+\begin{center}
+{\LARGE\bfseries E-Cigarette Taxes, Youth Nicotine Use,\\[4pt] and Adolescent Body Weight\par}
+\vspace{1.2cm}
+{\large Wen Lu\footnote{Department of Economics, Andrew Young School of Policy Studies, Georgia State University.}\par}
+\vspace{0.4cm}
+{\large December 2026\par}
+\end{center}
+\vspace{1.0cm}
+\begin{abstract}
+\noindent Nicotine suppresses appetite, and e-cigarettes have replaced cigarettes as the main source of nicotine for U.S.\ adolescents. This paper asks whether vaping affects adolescent body weight and whether state e-cigarette taxes, which 30 states had adopted by 2023, change weight, either directly or by moving adolescents between e-cigarettes and cigarettes. I link 558,410 high school students in 45 state Youth Risk Behavior Surveys from 2015 to 2023 to standardized e-cigarette tax rates measured in the months each survey was fielded. Students who have ever vaped have a BMI 0.42 units higher than comparable students, but the gap is concentrated among smokers: relative to students who use neither product, BMI is 0.22 units higher among students who only vape and 1.04 units higher among students who only smoke. The pattern is consistent with selection on weight concern. At the same BMI percentile, girls who are trying to lose weight are 8.9 percentage points more likely to have vaped and 1.9 points more likely to smoke, while boys' nicotine use varies little with weight concern. Taxes are not a usable instrument for vaping: a state's tax at the next survey wave predicts its students' vaping today but not their smoking, so states taxed e-cigarettes where youth vaping was rising. Taxes have no detectable effect on youth smoking, on use of either product, or on BMI and obesity, in both a tax-rate design and an event study of adoption that uses data back to 1999. Assigning taxes by calendar year rather than by survey month reverses the sign of the instrumental variables estimate.
+
+\vspace{0.6cm}
+\noindent\textbf{JEL Codes:} I12, I18, H71\\
+\noindent\textbf{Keywords:} e-cigarettes, smoking, obesity, weight concern, adolescents, excise taxes, event study
+\end{abstract}
+\end{titlepage}
+
+\onehalfspacing
+
+%==========================================================================
+\section{Introduction}\label{sec:intro}
+
+Nicotine suppresses appetite and raises energy expenditure, so a change in nicotine use can change body weight. A long literature asks whether falling smoking contributed to rising obesity, and whether cigarette taxes, by reducing smoking, raised body weight \citep{gruber2006does, courtemanche2009rising, courtemanche2018effect, tchernis2024does}. Among adolescents, e-cigarettes have replaced cigarettes as the main source of nicotine. In the national Youth Risk Behavior Survey, the share of high school students who had ever tried a cigarette fell from 70.1 percent in 1991 to 24.1 percent in 2019, while the share who had ever used an electronic vapor product reached 50.1 percent in 2019 (Figure~\ref{fig:trends}). Over the same years the share of high school students with obesity rose from 10.6 to 15.5 percent, and childhood obesity carries lifetime medical costs of about \$19,000 per child relative to a child who stays at a normal weight \citep{finkelstein2014lifetime}.
+
+States responded to youth vaping with taxes. By the end of 2023, 30 states had enacted an e-cigarette tax \citep{cotti2024standardising}, and these taxes raise retail prices and reduce use \citep{pesko2020effects, cotti2022effects, abouk2023intended}. If vaping suppresses appetite, the same taxes could raise adolescent weight, a trade-off that resembles the earlier debate over cigarette taxes and obesity. Because e-cigarettes and cigarettes are substitutes, taxes can also move adolescents toward cigarettes \citep{abouk2023intended}, so their effect on weight depends on what happens to total nicotine use. This paper asks three questions. How is vaping related to adolescent weight once smoking is taken into account? Do e-cigarette taxes change youth vaping, smoking, and total nicotine use? And do they change adolescent weight?
+
+I link the state surveys of the Youth Risk Behavior Surveillance System (YRBSS), 558,410 high school students in 45 states from 2015 to 2023, to the standardized e-cigarette tax rates of \citet{cotti2024standardising}, measured as the average over the months in which the survey is fielded. A model of food and nicotine choice organizes the analysis. It predicts that taxes lower vaping and raise weight if nicotine suppresses appetite, that substitution toward cigarettes weakens this effect, and that ordinary least squares (OLS) overstates the effect of nicotine on weight when adolescents with higher weight or greater weight concern select into nicotine use. I estimate the association between each product and weight, test the model's selection mechanism with students' reports of trying to lose weight and of seeing themselves as overweight, and estimate the effect of taxes on vaping, smoking, and any nicotine use, and the effect of taxes on weight, the last both from changes in tax rates and from an event study of tax adoption that uses BMI and smoking from state surveys back to 1999. Inference uses state-clustered standard errors, wild cluster bootstrap tests suited to the 20 states whose tax changed, and confidence sets that remain valid with weak instruments.
+
+Students who have ever used an e-cigarette have a BMI 0.42 units higher than comparable students in the same state and year, about 2.7 pounds for a student 5 feet 7 inches tall. Most of this gap comes from students who also smoke. Relative to students who use neither product, BMI is 1.04 units higher among students who only smoke, 0.84 units higher among students who use both, and 0.22 units higher among students who only vape, and the obesity rate of students who only vape is not distinguishable from that of nonusers.
+
+The pattern fits selection on weight concern, the mechanism in the model. Holding the BMI percentile fixed, girls who are trying to lose weight are 8.9 percentage points more likely to have ever vaped, 6.5 points more likely to vape currently, and 1.9 points more likely to smoke, differences of 24 to 34 percent of the means. Among boys, the same differences are 1.4, 0.3, and 0.7 points. The smoking and weight gap is also larger for girls: BMI is 1.35 units higher for girls who only smoke and 0.74 units higher for boys, while the gap for students who only vape is about 0.2 units for both.
+
+Taxes do not provide a usable instrument for vaping. The first-stage $F$-statistic is 4.6 for ever use and 0.6 for current use. A state's tax at the next survey wave strongly predicts its students' vaping today (wild bootstrap $p = 0.001$ for ever use) but not their smoking ($p = 0.39$): states taxed e-cigarettes where youth vaping, not youth tobacco use in general, was rising. Taxes have no detectable effect on youth smoking or on use of either product, and none on body weight. A dollar per milliliter of tax goes with a BMI 0.05 units lower (wild bootstrap $p = 0.12$). In the event study, the BMI $z$-score differs from the wave before adoption by 0.028 standard deviations after adoption and by 0.023 before it, and neither difference is distinguishable from zero. The event study rules out increases in obesity of more than 2.0 percentage points after adoption and shows no rise in smoking.
+
+The paper makes three contributions. First, it separates vaping from smoking in the association between nicotine use and adolescent weight and tests the selection mechanism behind it. In a large multi-state sample, the higher weight of adolescents who vape is mostly the higher weight of adolescents who smoke, and at a given BMI nicotine use rises with weight concern among girls, which matters for reading the correlational evidence on vaping and weight. Second, it adds body weight and total nicotine use to the evidence on e-cigarette taxes. It finds no evidence that the taxes enacted through 2023 raised adolescent weight or moved adolescents toward cigarettes, and it shows that, because taxes did not detectably change total nicotine use, the weight estimates cannot identify the effect of nicotine on weight. Third, it documents two problems for studies that use e-cigarette taxes as instruments with the YRBSS. Taxes were adopted where youth vaping was rising, which a test of next-wave taxes detects directly. And assigning taxes by calendar year places taxes that began in July 2019 in Illinois, New Mexico, and Vermont on students surveyed that spring; in the 2015--2019 data this produces a positive first stage and a negative instrumental variables estimate of $-1.9$ BMI units, which disappears when taxes are measured in the survey months (Appendix~\ref{app:timing}).
+
+Section~\ref{sec:background} reviews the background, Section~\ref{sec:model} presents the model, and Sections~\ref{sec:data} and~\ref{sec:methods} describe the data and the empirical strategy. Section~\ref{sec:results} reports the results, Section~\ref{sec:discussion} discusses them, and Section~\ref{sec:conclusion} concludes.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/fig_trends.pdf}
+\caption{Cigarette Smoking, E-Cigarette Use, and Obesity Among U.S.\ High School Students}
+\label{fig:trends}
+\begin{minipage}{0.85\textwidth}
+\footnotesize\textit{Notes:} Percent of high school students in the national Youth Risk Behavior Survey who ever tried cigarette smoking (1991--2019), ever used an electronic vapor product (2015--2019), and had obesity (1999--2019). The survey first asked about electronic vapor products in 2015.
+\end{minipage}
+\end{figure}
+
+\input{sections_mid}
+
+\begin{table}[htbp]
+\centering
+\begin{threeparttable}
+\caption{Summary Statistics, State Surveys, 2015--2023}\label{tab:summary}
+\small
+\input{tables/tab1_summary.tex}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes:} YRBS Combined Datasets, state surveys; 2015--2021 from CDC's 2021 release and 2023 from the 2025 release. Unweighted means by ever use of e-cigarettes. Smoking variables are computed over the 536,406 students with a valid smoking response. Tax and policy variables are averages over January to June of the survey year, from \citet{cotti2024standardising} and \citet{pesko2025population}; cigarette taxes from \citet{cdc2026state}; unemployment from \citet{bls2026laus}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\begin{threeparttable}
+\caption{Spring E-Cigarette Tax Rates in Sample States Whose Tax Changed}\label{tab:taxes}
+\small
+\input{tables/tab2_taxes.tex}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes:} Closed-system e-cigarette tax in dollars per milliliter, averaged over the first two quarters of the survey year \citep{cotti2024standardising}. Gray values are years in which the state is not in the sample. The tax of the other 25 sample states did not change across the waves in which they were surveyed.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\input{sections_methods}
+
+%==========================================================================
+\section{Results}\label{sec:results}
+
+\subsection{Vaping, Smoking, and Body Weight}
+
+Table~\ref{tab:ols} reports OLS estimates of equation~\eqref{eq:olsreg} for the 536,406 students with valid responses on both products. In Panel~A, students who have ever used an e-cigarette have a BMI 0.417 units higher than students of the same age, sex, grade, and race and ethnicity in the same state and year. The difference is 1.8 percent of mean BMI, 0.113 standard deviations of the BMI $z$-score, 1.3 percentage points in the probability of obesity (a 9 percent difference relative to the mean of 14.0 percent), and 2.8 percentage points in the probability of overweight or obesity.
+
+Panel~B adds current smoking. Students who smoked in the past 30 days have a BMI 0.677 units higher than those who did not, and the coefficient on ever vaping falls by a quarter for BMI, to 0.317, and by almost half for obesity, to 0.7 percentage points. Panel~C compares current users of each product with students who used neither in the past 30 days. BMI is 1.038 units higher among students who only smoke, 0.837 units higher among students who use both, and 0.219 units higher among students who only vape. The obesity rate is 5.4 percentage points higher among students who only smoke and 4.2 points higher among students who use both, but 0.3 points higher (standard error 0.2) among students who only vape. The association between e-cigarettes and weight is mostly an association between smoking and weight. These estimates describe who uses each product, not what each product does: under Proposition~\ref{prop:selection}, adolescents with more weight concern select into nicotine use, and the data cannot separate that selection from an effect of either product.
+
+\begin{table}[htbp]
+\centering
+\begin{threeparttable}
+\caption{Vaping, Smoking, and Body Weight: OLS}\label{tab:ols}
+\small
+\input{tables/tab3_ols.tex}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes:} Each panel reports a separate regression of the outcome in the column on the variables in the panel, for students with valid responses on e-cigarette use and smoking. In Panel C the reference group is students who used neither product in the past 30 days. All regressions include fixed effects for age, sex, grade, race and ethnicity, state, and year, and control for the e-cigarette tax, indoor vaping and smoking restrictions, flavor restrictions, the cigarette and little-cigar taxes, and the unemployment rate. Standard errors clustered by state in parentheses.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Weight Concern and Selection into Nicotine Use}\label{sec:concern}
+
+Table~\ref{tab:concern} tests whether weight concern raises nicotine use, as Proposition~\ref{prop:selection} predicts. Among girls, trying to lose weight goes with an 8.9 percentage point higher probability of ever vaping, a 6.5 point higher probability of current vaping, and a 1.9 point higher probability of current smoking, relative to girls of the same age and BMI percentile in the same state and year. These differences are 24, 34, and 29 percent of the means. Girls who describe themselves as overweight at the same BMI percentile are 3.3 points more likely to have vaped and 1.6 points more likely to smoke. Among boys the differences are small: trying to lose weight goes with 1.4 points more ever vaping and 0.3 points more current vaping, and boys who see themselves as overweight are 1.5 points less likely to have vaped.
+
+Weight concern is reported at the same time as nicotine use and may respond to it, so these are associations. They show the selection that Proposition~\ref{prop:selection} describes: at a given weight, the adolescents most concerned about weight are the ones most likely to use nicotine, and this holds mainly for girls. The weight gaps follow the same pattern (Appendix Table~\ref{tab:sex}). Among girls, BMI is 1.35 units higher for those who only smoke and 1.06 units higher for those who use both, against 0.74 and 0.63 units among boys. For students who only vape, the gap is 0.22 units for girls and 0.20 for boys.
+
+\begin{table}[htbp]
+\centering
+\begin{threeparttable}
+\caption{Weight Concern and Nicotine Use at the Same BMI Percentile}\label{tab:concern}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\input{tables/tab_weight_concern.tex}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes:} Each coefficient is from a separate regression of the outcome in the column on the weight-concern indicator in the row. Main sample, 2015--2023, in states that asked the item (36 states for trying to lose weight, 40 for weight perception). All regressions include fixed effects for 20 five-point bins of the BMI-for-age percentile, age, grade, race and ethnicity, state, and year, and the policy controls of Table~\ref{tab:ols}. Students are counted for the trying-to-lose-weight regressions; the weight perception regressions include 203,736 girls and 196,141 boys in columns (1) and (2). Standard errors clustered by state in parentheses.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Taxes and Youth Nicotine Use}
+
+Table~\ref{tab:vaping} reports the effect of taxes on nicotine use. Over 2015 to 2023 (Panel~A), the tax does not reduce vaping. A dollar per milliliter of tax goes with a 1.2 percentage point higher probability of ever vaping (standard error 0.5, wild bootstrap $p = 0.31$), and the estimates for current use and days of use are close to zero. The first-stage $F$-statistics are 4.6, 0.6, and 0.05. A dollar per milliliter goes with a 0.4 percentage point higher probability of current smoking (standard error 0.2), a 0.4 point higher probability of using both products (standard error 0.1), and a 0.05 point higher probability of using either ($p = 0.92$). The conventional intervals for smoking and dual use exclude zero, but the wild bootstrap $p$-values are 0.47 and 0.34, so the evidence that taxes raised smoking is weak. The conventional 95 percent interval for current smoking rules out increases of more than 0.8 percentage points per dollar per milliliter, 12 percent of the mean.
+
+Panel~B shows why the simple first stage is uninformative. It adds the tax that the state will have at the next survey wave, for the 2015 to 2021 waves. The next wave's tax predicts current vaping strongly: a dollar per milliliter of future tax goes with a 3.2 percentage point higher probability of ever vaping (wild bootstrap $p = 0.001$) and a 2.9 point higher probability of current vaping ($p = 0.008$). A tax that has not yet been enacted cannot change behavior through prices, so these estimates show that states adopted or raised e-cigarette taxes where youth vaping was already high or rising. The next wave's tax does not predict smoking (0.4 percentage points, $p = 0.39$), so adoption followed vaping in particular, not youth tobacco use in general. Holding the future tax fixed, the current tax goes with less vaping, as Proposition~\ref{prop:tax} predicts: 1.4 percentage points less current use (standard error 0.8) and 0.20 fewer days of use per month (0.10). Neither estimate is significant under the wild bootstrap ($p = 0.16$ and $0.27$), and the current tax does not raise smoking in this specification (0.2 percentage points, $p = 0.30$).
+
+\begin{table}[htbp]
+\centering
+\begin{threeparttable}
+\caption{E-Cigarette Taxes, Vaping, and Smoking}\label{tab:vaping}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\input{tables/tab4_taxes_vaping.tex}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes:} Each column of each panel is a separate regression. In Panel A, columns (1) to (3) are first-stage regressions from equation~\eqref{eq:fs}, and columns (4) to (6) use the same specification for smoking, use of both products, and use of either product in the past 30 days. Panel B adds the state's spring tax at the next survey wave, two years later, and is limited to the 2015 to 2021 waves; it includes 44 states. Controls and fixed effects as in Table~\ref{tab:ols}. Standard errors clustered by state in parentheses. Wild cluster bootstrap $p$-values use Webb weights and 9,999 replications and impose the null hypothesis for the coefficient tested.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Taxes and Body Weight}\label{sec:es_results}
+
+Table~\ref{tab:weight} reports the effect of taxes on body weight. In Panel~A, a dollar per milliliter of tax goes with a BMI 0.053 units lower (standard error 0.022), a BMI $z$-score 0.010 lower, and an obesity rate 0.24 percentage points lower. The conventional intervals exclude zero for all three, but the wild cluster bootstrap $p$-values are 0.12, 0.14, and 0.20. With 20 states whose tax changed, the bootstrap is the more reliable test, and it gives no evidence that taxes changed weight.
+
+Panel~B and Figure~\ref{fig:es} report the event study, which compares states that adopted a tax with states that had not yet adopted one, using data back to 1999. Each estimate is a difference from the wave before adoption. After adoption, the BMI $z$-score is 0.028 standard deviations higher (95 percent interval $-0.013$ to 0.073) and the obesity rate 0.9 percentage points higher ($-0.1$ to 2.0). Before adoption, the same differences average 0.023 standard deviations and 0.4 percentage points. Adopting states therefore did not move away from other states at adoption, and the event times after adoption do not show the steady rise that an effect working through accumulated changes in intake would produce. Ever vaping in adopting states rose two and three waves after adoption, by 3.9 and 6.0 percentage points (Figure~\ref{fig:es}a), consistent with the finding in Table~\ref{tab:vaping} that taxes were adopted where vaping was rising. Current smoking did not rise after adoption (Figure~\ref{fig:es}b). The average post-adoption difference is 0.4 percentage points ($-1.3$ to 2.3), and three waves after adoption smoking in the four 2017 adopters was 5.5 points lower than in states that never taxed e-cigarettes (Appendix Table~\ref{tab:es}).
+
+The two designs give weight estimates of opposite sign, which reflects their imprecision and their differences. Panel~A uses the size of the tax in 45 states over 2015 to 2023; Panel~B uses adoption of any tax in the 29 states of the 2025 release over 1999 to 2023. Both are consistent with no effect. The event study rules out increases in obesity of more than 2.0 percentage points and increases in the BMI $z$-score of more than 0.07 standard deviations after adoption.
+
+\begin{table}[htbp]
+\centering
+\begin{threeparttable}
+\caption{E-Cigarette Taxes and Body Weight}\label{tab:weight}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\input{tables/tab5_taxes_weight.tex}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes:} Panel A reports the coefficient on the spring e-cigarette tax from equation~\eqref{eq:rf}, with controls and fixed effects as in Table~\ref{tab:ols}, standard errors clustered by state, conventional 95 percent intervals with $G-1$ degrees of freedom, and wild cluster bootstrap $p$-values with Webb weights and 9,999 replications. Panel B reports averages of group-time effects \citep{callaway2021difference}, each relative to the wave before adoption, for the waves after adoption (0 to 3) and before it ($-6$ to $-2$), using state surveys from CDC's 2025 release; standard errors and percentile intervals from 999 state bootstrap draws. The event study was not estimated for overweight or obesity.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_event_study.pdf}
+\caption{Event Study of E-Cigarette Tax Adoption}\label{fig:es}
+\begin{minipage}{\textwidth}
+\footnotesize\textit{Notes:} Effects of the first spring e-cigarette tax on ever vaping (a), smoking in the past 30 days (b), the BMI $z$-score (c), and obesity (d), by survey wave relative to adoption; one wave is two years and the wave before adoption is the reference. Estimates follow \citet{callaway2021difference}, comparing each adoption cohort with states that had not yet adopted, using 29 state surveys from CDC's 2025 release (17 adopting states, 12 that never taxed e-cigarettes). Outcomes are adjusted for age, sex, grade, and race and ethnicity. Bars are 95 percent intervals from 999 state bootstrap draws; open markers are waves before adoption. Vaping questions begin in 2015, so panel (a) has fewer pre-adoption waves. Appendix Table~\ref{tab:es} lists the estimates.
+\end{minipage}
+\end{figure}
+
+\subsection{Instrumental Variables Estimates}
+
+Table~\ref{tab:iv} reports 2SLS estimates for completeness. With ever use as the treatment, the estimate is $-4.6$ BMI units with a first-stage $F$ of 4.6; with current use, the first stage is close to zero and the estimate is uninformative. The Anderson--Rubin sets for ever use exclude zero for BMI, the BMI $z$-score, and obesity, but the set for BMI runs from $-94$ to $-0.7$, and the wild bootstrap test of no effect does not reject ($p = 0.12$). Given the evidence in Table~\ref{tab:vaping} that taxes respond to vaping trends, the exclusion restriction fails, and these estimates should not be read as the effect of vaping on weight.
+
+\begin{table}[htbp]
+\centering
+\begin{threeparttable}
+\caption{Two-Stage Least Squares Estimates}\label{tab:iv}
+\footnotesize\setlength{\tabcolsep}{1.5pt}
+\input{tables/tab6_iv.tex}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes:} Vaping is instrumented with the spring e-cigarette tax. Controls and fixed effects as in Table~\ref{tab:ols}. Standard errors clustered by state in parentheses. Anderson--Rubin sets use state-clustered variances and $t$ critical values with $G-1$ degrees of freedom. The wild bootstrap tests the reduced-form coefficient and is the same across panels.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Robustness}
+
+Table~\ref{tab:robust} varies the controls and the sample. Dropping the indoor smoking restrictions and the cigarette and little-cigar taxes changes little (column 1). Dropping the 2021 wave, fielded during the pandemic, makes the first stage for ever use negative but very weak ($F = 0.5$) and leaves the effect on weight indistinguishable from zero (column 3). Using only the 29 states of the 2025 release gives the same conclusions (column 4). Across specifications, the first-stage $F$-statistic never exceeds 4.6, and no wild bootstrap $p$-value for a weight outcome falls below 0.12.
+
+Because weight concern and its link to nicotine use are concentrated among girls, Appendix Table~\ref{tab:sex} also estimates the tax effects separately by sex. The tax has no detectable effect on vaping, smoking, or weight for either sex. The smallest wild bootstrap $p$-value is 0.10, for the BMI of girls ($-0.063$ per dollar per milliliter).
+
+\begin{table}[htbp]
+\centering
+\begin{threeparttable}
+\caption{Robustness}\label{tab:robust}
+\small
+\input{tables/tab7_robust.tex}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes:} Column (1) controls for the unemployment rate, indoor vaping restrictions, and flavor restrictions; column (2), the main specification, adds indoor smoking restrictions, the cigarette tax, and the little-cigar tax; column (3) drops the 2021 wave; column (4) uses only the state surveys in CDC's 2025 release, with the controls of column (1). Standard errors clustered by state in parentheses. Wild bootstrap $p$-values use Webb weights and 9,999 replications.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+%==========================================================================
+\section{Discussion}\label{sec:discussion}
+
+The evidence supports four conclusions. First, adolescents who vape are heavier mostly because adolescents who vape are more likely to smoke, and adolescents who smoke are heavier. Students who only vape have a BMI 0.22 units higher than nonusers and an obesity rate that is not distinguishable from theirs. A comparison of vapers and nonvapers that does not separate smoking attributes to e-cigarettes a gap that mostly belongs to cigarettes. Neither gap identifies an effect. Selection on weight concern can produce a positive association even if nicotine lowers weight, and Table~\ref{tab:concern} shows that selection directly: at the same BMI percentile, girls who are trying to lose weight are 8.9 percentage points more likely to have vaped and 1.9 points more likely to smoke, in line with the correlational evidence of \citet{cho2018adolescent}. For prevention policy, weight concern marks girls at higher risk of nicotine use at any weight.
+
+Second, state e-cigarette taxes from 2015 to 2023 are not a valid instrument for youth vaping in the YRBSS. Many states enacted taxes between 2019 and 2021, after youth vaping had risen sharply, and the next-wave tax test shows that adoption followed vaping but not smoking. Cigarette taxes, the usual instrument in the smoking and obesity literature, differ in two ways. They have changed in every state over several decades, and in large adult samples they give a usable first stage: with the BRFSS from 2002 to 2017, \citet{tchernis2024does} report a first-stage $F$-statistic of 16.4. Even so, their 2SLS estimates of the effect of smoking on BMI change with the specification, and the evidence that quitting raises weight comes from randomized cessation treatment \citep{courtemanche2018effect} and from correcting for misreported smoking \citep{tchernis2024does}. Cigarette taxes also track state anti-smoking sentiment, which itself predicts youth smoking \citep{decicca2008youth}. E-cigarette taxes have the same problem in a stronger form: they are recent, they were adopted during the rise in youth vaping, and their first-stage coefficient is positive. A study that uses these taxes as instruments should test whether future taxes predict current behavior, measure taxes in the months the survey is fielded, and use inference that accounts for the small number of states whose taxes change. Without these checks, a weak and contaminated first stage can produce large and precise-looking 2SLS estimates of either sign, as the timing exercise in Appendix~\ref{app:timing} shows.
+
+Third, these taxes did not detectably move adolescents toward cigarettes. \citet{abouk2023intended} find that e-cigarette taxes raised youth smoking. Here the estimates for smoking are small. In the tax-rate design, a dollar per milliliter goes with 0.4 percentage points more smoking, an estimate whose conventional interval excludes zero but whose wild bootstrap $p$-value is 0.47, and the interval rules out increases larger than 0.8 percentage points. In the event study, smoking did not rise after adoption. This sample extends to 2023, when youth smoking had fallen to 3.3 percent, and measures taxes in the survey months; both could account for the difference. Because the estimated effects of taxes on vaping and on total nicotine use are imprecise and not distinguishable from zero, the null effect on weight is not evidence that nicotine leaves adolescent weight unchanged. When the tax does not move nicotine use, the model's ratio in equation~\eqref{eq:iv} is not identified.
+
+Fourth, the policy question has a clearer answer than the causal one. If e-cigarette taxes reduced youth nicotine use and nicotine suppressed appetite, taxes would raise adolescent weight. The estimates find no such increase. The event study, which compares adopting states with states not yet taxing, rules out increases in obesity of more than 2.0 percentage points after adoption. At the lifetime cost of \$19,000 per case of childhood obesity \citep{finkelstein2014lifetime}, the upper end of that interval would imply about \$380,000 per 1,000 students, an upper bound rather than an estimate. The point estimates are close to zero, and the reduced form based on tax rates has the opposite sign. Weight gain is unlikely to be a large cost of these taxes.
+
+The analysis has limitations. Body weight, weight concern, and nicotine use are self-reported, and weight concern is measured at the same time as nicotine use, so its direction cannot be established. States enter and leave the YRBS combined releases, so the panel of states is unbalanced. Ever smoking is not available for most students. The controls do not include state Tobacco 21 laws before the 2019 federal law or marijuana laws, both of which changed over the same period and affect youth smoking. The tax variation comes from 20 states, which limits precision. Better identification of the effect of nicotine on adolescent weight will require variation in e-cigarette prices that is unrelated to youth vaping trends, such as retail price data or tax changes set by broader fiscal decisions, together with panel data that follow the same adolescents over time.
+
+%==========================================================================
+\section{Conclusion}\label{sec:conclusion}
+
+This paper studies whether vaping and e-cigarette taxes affect adolescent body weight, using state Youth Risk Behavior Surveys from 2015 to 2023 linked to standardized tax rates measured in the survey months. Adolescents who vape are heavier, but the gap is concentrated among those who also smoke, and the pattern is consistent with selection on weight concern: at the same BMI percentile, girls who are trying to lose weight are much more likely to use nicotine. Taxes cannot identify whether nicotine causes the difference, because states adopted taxes where youth vaping was rising and taxes did not detectably change total nicotine use. Taxes themselves have no detectable effect on adolescent BMI, obesity, or smoking, and an event study using data back to 1999 rules out increases in obesity of more than 2.0 percentage points after adoption. The results also show that the timing of tax measurement can reverse an instrumental variables estimate, which matters for any study that links annual tax data to surveys fielded within the year.
+
+\clearpage
+\singlespacing
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\input{sections_appendix}
+
+\end{document}
