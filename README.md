@@ -81,4 +81,4 @@ Figure 1 (national trends) is `paper/figures/fig_trends.pdf` and is not produced
 
 ## Scope
 
-The YRBS state surveys are repeated cross sections, so the paper follows states, not students. Body weight, weight concern, and nicotine use are self-reported. Tax variation comes from 20 states. The paper reports associations for vaping and weight and reduced-form, IV, and event-study estimates for the taxes; it does not claim a causal effect of vaping on weight.
+The YRBS state surveys are repeated cross sections, so the paper follows states, not students. Body weight, weight concern, and nicotine use are self-reported. Tax variation comes from 20 states. The paper reports associations for vaping and weight and reduced-form, IV, and event-study estimates for the taxes.
